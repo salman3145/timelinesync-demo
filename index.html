@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimelineSync.ai - Complete Master Suite Demo</title>
+    <!-- Tailwind CSS Engine -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #060B13; color: #E5E7EB; font-family: system-ui, -apple-system, sans-serif; overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0b1329; }
+        ::-webkit-scrollbar-thumb { background: #1f293d; border-radius: 10px; }
+        .active-variant { border-color: #3b82f6 !important; background: rgba(59, 130, 246, 0.1) !important; }
+        .iphone-frame { box-shadow: 0 0 40px rgba(0,0,0,0.8), inset 0 0 12px rgba(255,255,255,0.1); border: 12px solid #1e293b; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- GLOBAL APPBARTOP -->
+    <header class="border-b border-gray-800 bg-gray-950/80 backdrop-blur px-6 py-4 flex flex-wrap justify-between items-center gap-4 sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <div class="h-9 w-9 bg-gradient-to-tr from-blue-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
+                <i class="fa-solid from-blue-500 to-purple-500 fa-bolt text-white text-sm"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-black text-white tracking-tight">TimelineSync<span class="text-blue-500">.ai</span></h1>
+                <p class="text-xs text-gray-400">Investor Pitch & Functional Architecture Suite</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="hidden sm:flex items-center gap-2 bg-gray-900 border border-gray-800 px-3 py-1.5 rounded-lg text-xs">
+                <span class="h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
+                <span class="text-gray-400">Local Sandbox Proxy: Active</span>
+            </div>
+            <div class="bg-blue-950/40 border border-blue-900/60 text-blue-400 text-xs px-3 py-1.5 rounded-lg font-bold">
+                <i class="fa-solid fa-coins mr-1"></i> Balance: 1,250 Rndr Credits
+            </div>
+        </div>
+    </header>
+
+    <!-- DUAL DEMO AREA -->
+    <div class="flex-1 grid grid-cols-1 xl:grid-cols-12 gap-6 p-4 md:p-6 max-w-[1800px] w-full mx-auto">
+        
+        <!-- LEFT PANEL: FULL EXPERT PRO APP WINDOW (7 COLS) -->
+        <main class="xl:col-span-8 flex flex-col gap-6">
+            
+            <!-- MASTER CONTROLLER CARD -->
+            <section class="bg-gray-900/40 border border-gray-800/80 rounded-2xl p-5 backdrop-blur">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-blue-500"></i> Core Central Input Matrix
+                    </h2>
+                    <span class="text-xs text-gray-500">No External Cloud Processing Expenses Charged</span>
+                </div>
+                <div class="flex flex-col md:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-link absolute left-4 top-3.5 text-gray-500 text-sm"></i>
+                        <input type="text" id="masterUrl" placeholder="Paste Reference Video Link (e.g., Vox Documentary / Lemmino Video URL)..." 
+                               class="w-full bg-gray-950 border border-gray-800 rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 transition-all">
+                    </div>
+                    <button onclick="processMasterUrl()" class="bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-semibold text-sm px-6 py-3 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-600/10 cursor-pointer">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Synchronize Pipeline
+                    </button>
+                </div>
+                <p id="globalStatus" class="text-xs text-gray-400 mt-2 min-h-[16px] italic flex items-center gap-1"></p>
+            </section>
+
+            <!-- THE 4 VARIANTS APP WORKSPACE GRID -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- VARIANT 1 CARD -->
+                <div id="v1-card" onclick="selectVariant(1)" class="active-variant border border-gray-800 bg-gray-900/20 rounded-xl p-5 transition-all cursor-pointer group hover:bg-gray-900/30">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="bg-blue-500/10 text-blue-400 text-[10px] font-black px-2.5 py-1 rounded border border-blue-500/20">VARIANT 1</span>
+                        <i class="fa-solid fa-file-code text-gray-500 group-hover:text-blue-400 transition-colors"></i>
+                    </div>
+                    <h3 class="text-md font-bold text-white mb-1">Pro Editor Sync & Style Mimic</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-3">Parses style links to build an empty native timeline pacing structural blueprint. Exports local XML proxy project structures.</p>
+                    <div class="flex items-center justify-between text-[11px] text-gray-500 pt-2 border-t border-gray-800/60">
+                        <span>Output: FCPX / Premiere XML</span>
+                        <span class="text-blue-400 font-medium">Free Local Plugin Tier</span>
+                    </div>
+                </div>
+
+                <!-- VARIANT 2 CARD -->
+                <div id="v2-card" onclick="selectVariant(2)" class="border border-gray-800 bg-gray-900/20 rounded-xl p-5 transition-all cursor-pointer group hover:bg-gray-900/30">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="bg-emerald-500/10 text-emerald-400 text-[10px] font-black px-2.5 py-1 rounded border border-emerald-500/20">VARIANT 2</span>
+                        <i class="fa-solid fa-scissors text-gray-500 group-hover:text-emerald-400 transition-colors"></i>
+                    </div>
+                    <h3 class="text-md font-bold text-white mb-1">Social Clip Mobile Machine</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-3">Automates extraction of viral 9:16 vertical shorts from raw streams. Adds context B-roll masks and identity clothing swapping arrays.</p>
+                    <div class="flex items-center justify-between text-[11px] text-gray-500 pt-2 border-t border-gray-800/60">
+                        <span>Output: Short-Form Mobile Container</span>
+                        <span class="text-emerald-400 font-medium">Zero-Lag Parsing</span>
+                    </div>
+                </div>
+
+                <!-- VARIANT 3 CARD -->
+                <div id="v3-card" onclick="selectVariant(3)" class="border border-gray-800 bg-gray-900/20 rounded-xl p-5 transition-all cursor-pointer group hover:bg-gray-900/30">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="bg-purple-500/10 text-purple-400 text-[10px] font-black px-2.5 py-1 rounded border border-purple-500/20">VARIANT 3</span>
+                        <i class="fa-solid fa-user-shield text-gray-500 group-hover:text-purple-400 transition-colors"></i>
+                    </div>
+                    <h3 class="text-md font-bold text-white mb-1">Witness Protection Studio</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-3">Ensures investigative podcast confidentiality. Maps automatic name masking and synthetic character profile overlays.</p>
+                    <div class="flex items-center justify-between text-[11px] text-gray-500 pt-2 border-t border-gray-800/60">
+                        <span>Output: Redacted Encrypted Track</span>
+                        <span class="text-purple-400 font-medium">Anonymization Active</span>
+                    </div>
+                </div>
+
+                <!-- VARIANT 4 CARD -->
+                <div id="v4-card" onclick="selectVariant(4)" class="border border-gray-800 bg-gray-900/20 rounded-xl p-5 transition-all cursor-pointer group hover:bg-gray-900/30">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="bg-amber-500/10 text-amber-400 text-[10px] font-black px-2.5 py-1 rounded border border-amber-500/20">VARIANT 4</span>
+                        <i class="fa-solid fa-chalkboard-user text-gray-500 group-hover:text-amber-400 transition-colors"></i>
+                    </div>
+                    <h3 class="text-md font-bold text-white mb-1">60-Min Explainer Deck Machine</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-3">Binds asset folders directly onto structural master audio tracks without classic desktop video layer timeline clutter.</p>
+                    <div class="flex items-center justify-between text-[11px] text-gray-500 pt-2 border-t border-gray-800/60">
+                        <span>Output: Presentation Stream</span>
+                        <span class="text-amber-400 font-medium">Multi-Motion Dropdown</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- DYNAMIC INTERACTIVE DOCK (CHANGES ACCORDING TO SELECTED VARIANT) -->
+            <section class="bg-gray-950 border border-gray-800 rounded-2xl flex-1 p-6 min-h-[380px] flex flex-col justify-between">
+                
+                <div id="variant-workspace-content" class="w-full">
+                    <!-- Variant 1 Panel Default -->
+                    <div id="panel-v1" class="space-y-4">
+                        <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+                            <h4 class="text-sm font-bold text-blue-400 flex items-center gap-2"><i class="fa-solid fa-bezier-curve"></i> Style Tracking Matrix Sandbox</h4>
+                            <span class="text-xs bg-gray-900 text-gray-400 px-2 py-0.5 rounded border border-gray-800">Local Cache Plugin Mode</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                            <div class="bg-gray-900/60 p-3 rounded-lg border border-gray-800">
+                                <span class="text-gray-500 block mb-1">Detected Style Profile</span>
+                                <span class="text-white font-mono font-bold" id="v1-style-profile">Waiting for URL Sync...</span>
+                            </div>
+                            <div class="bg-gray-900/60 p-3 rounded-lg border border-gray-800">
+                                <span class="text-gray-500 block mb-1">Calculated Pace Cuts Interval</span>
+                                <span class="text-white font-mono font-bold" id="v1-pace-interval">0.0s average duration</span>
+                            </div>
+                            <div class="bg-gray-900/60 p-3 rounded-lg border border-gray-800">
+                                <span class="text-gray-500 block mb-1">Local Proxy Matching File</span>
+                                <span class="text-emerald-400 font-mono font-bold">Offline Sync Active</span>
+                            </div>
+                        </div>
+                        <!-- Virtual Editing Sequence Map Visualizer -->
+                        <div class="bg-gray-900/30 border border-gray-800 rounded-xl p-4 mt-2">
+                            <span class="text-[11px] text-gray-500 uppercase tracking-wider block mb-2">Reverse-Engineered Blueprint Timeline Preview</span>
+                            <div class="h-14 w-full bg-gray-950 rounded-lg border border-gray-800/80 flex items-center p-1 gap-1 overflow-hidden" id="v1-timeline-blocks">
+                                <div class="text-[10px] text-gray-500 text-center w-full italic">Pacing track blocks will display here upon asset synchronization...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBMIT ACTIONS -->
+                <div class="pt-4 border-t border-gray-800/80 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                    <div class="text-xs text-gray-500">
+                        <i class="fa-solid fa-circle-nodes text-blue-500"></i> Cloud Compute Cost Optimization: <span class="text-green-400 font-bold">0.00 USD (100% Client-Side Localized Execution Loop)</span>
+                    </div>
+                    <button id="mainActionBtn" onclick="executeCurrentVariantAction()" class="bg-gray-800 text-white font-bold text-xs px-6 py-2.5 rounded-xl border border-gray-700 hover:bg-gray-700 transition-all cursor-pointer">
+                        Process Variant Mapping
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- INTEGRATED STRATEGIC BILLING MATRIX -->
+            <section class="bg-gradient-to-r from-gray-950 to-slate-950 border border-gray-800/80 rounded-2xl p-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-gray-800 pb-4 mb-4">
+                    <div>
+                        <h3 class="text-md font-bold text-white">Cross-Border Decentralized Checkout Core</h3>
+                        <p class="text-xs text-gray-400">Custom local gateway infrastructure designed to operate securely inside Pakistan</p>
+                    </div>
+                    <span class="bg-blue-500/10 text-blue-400 border border-blue-500/20 text-[10px] px-2 py-0.5 rounded font-black">ACTIVE INTEGRATIONS</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <button onclick="triggerPayment('Paddle Checkout Gateway Engine', 'Global Merchant Account Layer (Compliant with International Credit/Debit Cards, VAT Processing & Automated Invoicing)')" class="bg-gray-900/60 hover:bg-gray-900 border border-gray-800/80 hover:border-blue-500/50 p-3.5 rounded-xl text-left transition-all hover:scale-[1.01] cursor-pointer group">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs font-bold text-white group-hover:text-blue-400">Paddle Global Core</span>
+                            <i class="fa-solid fa-globe text-gray-600 text-xs"></i>
+                        </div>
+                        <p class="text-[11px] text-gray-400 leading-normal">Processes global cardholders, handles automated international taxes natively.</p>
+                    </button>
+                    <button onclick="triggerPayment('Safepay Payment Core', 'Natively structured transaction link connecting direct Pakistani bank accounts, local debit/credit card infrastructure, and mobile wallet apps')" class="bg-gray-900/60 hover:bg-gray-900 border border-gray-800/80 hover:border-emerald-500/50 p-3.5 rounded-xl text-left transition-all hover:scale-[1.01] cursor-pointer group">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs font-bold text-white group-hover:text-emerald-400">Safepay Local</span>
+                            <i class="fa-solid fa-wallet text-gray-600 text-xs"></i>
+                        </div>
+                        <p class="text-[11px] text-gray-400 leading-normal">Connects directly to local accounts and Pakistani banking micro-networks instantly.</p>
+                    </button>
+                    <button onclick="triggerPayment('Decentralized Web3 Crypto Core', 'Enables peer-to-peer decentralized token deposits using major blockchain networks (Solana / Bitcoin stablecoins) to instant credit mapping matrices')" class="bg-gray-900/60 hover:bg-gray-900 border border-gray-800/80 hover:border-purple-500/50 p-3.5 rounded-xl text-left transition-all hover:scale-[1.01] cursor-pointer group">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs font-bold text-white group-hover:text-purple-400">Web3 Token Node</span>
+                            <i class="fa-brands fa-bitcoin text-gray-600 text-xs"></i>
+                        </div>
+                        <p class="text-[11px] text-gray-400 leading-normal">Bypasses centralized fiat systems via private stablecoin token deposits.</p>
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- RIGHT PANEL: INTERACTIVE MOBILE APPLICATION APP SIMULATOR (4 COLS) -->
+        <aside class="xl:col-span-4 flex flex-col items-center justify-start bg-gray-900/20 border border-gray-800/40 rounded-2xl p-6">
+            <div class="w-full text-center mb-4">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-gray-400"><i class="fa-solid fa-mobile-screen text-emerald-400 mr-1"></i> Mobile App Simulation</h3>
+                <p class="text-[11px] text-gray-500 mt-0.5">Real-time synchronized ecosystem remote viewport</p>
+            </div>
+            
+            <!-- PHYSICAL PHONE CANVAS EMBED MOCKUP -->
+            <div class="w-full max-w-[320px] aspect-[9/19] bg-gray-950 rounded-[40px] iphone-frame overflow-hidden flex flex-col relative">
+                
+                <!-- TOP NOTCH FRAME INTERACTION -->
+                <div class="absolute top-0 inset-x-0 h-6 bg-black flex justify-between items-center px-6 z-40 text-[9px] font-medium text-white select-none">
+                    <span>3:20</span>
+                    <div class="w-16 h-3.5 bg-black rounded-b-xl absolute left-1/2 -translate-x-1/2 top-0"></div>
+                    <div class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-signal"></i>
+                        <i class="fa-solid fa-wifi"></i>
+                        <i class="fa-solid fa-battery-three-quarters text-emerald-400"></i>
+                    </div>
+                </div>
+
+                <!-- SIMULATOR CORE SCREEN CONTENT VIEWPORT -->
+                <div class="flex-1 pt-8 pb-4 px-4 overflow-y-auto flex flex-col bg-[#070C15]" id="mobile-viewport">
+                    
+                    <!-- App Head Inside Viewport -->
+                    <div class="flex justify-between items-center mb-4 mt-2">
+                        <div>
+                            <span class="text-[9px] text-gray-500 uppercase tracking-widest font-bold">Ecosystem Sync</span>
+                            <h4 class="text-xs font-black text-white">TimelineSync Mobile</h4>
+                        </div>
+                        <span class="text-[8px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-1.5 py-0.5 rounded font-mono">Mobile Node</span>
+                    </div>
+
+                    <!-- App Dynamic Panel Mapping inside viewport container -->
+                    <div id="mobile-dynamic-card" class="bg-gray-900/50 border border-gray-800/80 rounded-xl p-3 flex-1 flex flex-col justify-between text-xs">
+                        <div class="space-y-3">
+                            <div class="p-2 bg-gray-950 rounded-lg border border-gray-800/60 text-center">
+                                <span class="text-[10px] text-gray-400 block mb-0.5">Active Workspace Variant</span>
+                                <span class="text-xs font-bold text-blue-400" id="m-active-title">Variant 1: Style Mimic</span>
+                            </div>
+                            
+                            <div class="space-y-2" id="m-context-area">
+                                <span class="text-[9px] text-gray-500 uppercase block tracking-wider">Mobile Fast-Track Actions</span>
+                                <div class="bg-gray-950 p-2.5 rounded-lg border border-gray-800 text-[11px] text-gray-400 leading-normal">
+                                    <i class="fa-solid fa-circle-info text-blue-500 mr-1"></i> Paste a style matrix link on the primary web workspace panel to trigger the reverse-engineering code modules here.
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="executeMobileContextAction()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] py-2 rounded-lg transition-colors cursor-pointer mt-4 shadow-md shadow-blue-600/10 text-center">
+                            Trigger Remote Action
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- PHONE HOME INDICATOR BAR BAR -->
+                <div class="h-4 bg-black w-full flex items-center justify-center relative select-none">
+                    <div class="h-1 w-24 bg-gray-700 rounded-full mb-1"></div>
+                </div>
+
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- DYNAMIC SYSTEM SIMULATION LOGIC SCRIPTS -->
+    <script>
+        // Track state variables natively
+        let currentVariant = 1;
+        let originalTextTranscript = "In early 2026, the local administrative office announced a major shift in urban credit allocations. For transactions reaching up to 1cr, specific evaluation guidelines were established. Following strict protocols, the senior loan manager at Bank Al-Habib verified that verification requirements must remain fully transparent under internal codes of conduct. During structural tracking assessments, investigators noted that property values were manually indexed to avoid macro inflation loops.";
+
+        // Quick state definitions for workspace swapping layout rendering
+        const variantConfigs = {
+            1: {
+                title: "Pro Editor Sync & Style Mimic",
+                mobileTitle: "Variant 1: Style Mimic",
+                btnText: "Export Timeline Skeleton XML",
+                icon: "fa-file-code",
+                color: "text-blue-400"
+            },
+            2: {
+                title: "Social Clip Mobile Machine",
+                mobileTitle: "Variant 2: Clip Machine",
+                btnText: "Generate Viral Vertical Hook",
+                icon: "fa-scissors",
+                color: "text-emerald-400"
+            },
+            3: {
+                title: "Witness Protection Studio",
+                mobileTitle: "Variant 3: Anonymizer Core",
+                btnText: "Apply Identity Scrambler Array",
+                icon: "fa-user-shield",
+                color: "text-purple-400"
+            },
+            4: {
+                title: "60-Min Explainer Deck Machine",
+                mobileTitle: "Variant 4: Long Explainer",
+                btnText: "Compile Presentation Sequence",
+                icon: "fa-chalkboard-user",
+                color: "text-amber-400"
+            }
+        };
+
+        // Selection handler function
+        function selectVariant(id) {
+            currentVariant = id;
+            // Clear current styles mapping UI board blocks
+            for(let i=1; i<=4; i++) {
+                document.getElementById(`v${i}-card`).classList.remove('active-variant');
+            }
+            // Enable active status card
+            document.getElementById(`v${id}-card`).classList.add('active-variant');
+            
+            // Adjust master buttons text layout
+            const cfg = variantConfigs[id];
+            document.getElementById('mainActionBtn').innerText = cfg.btnText;
+            document.getElementById('m-active-title').innerText = cfg.mobileTitle;
+            document.getElementById('m-active-title').className = `text-xs font-bold ${cfg.color}`;
+            
+            // Re-render specific content sandbox
+            renderWorkspaceWorkspace();
+        }
+
+        // Render functions mapping variables to HTML parameters
+        function renderWorkspaceWorkspace() {
+            const workspace = document.getElementById('variant-workspace-content');
+            const mContext = document.getElementById('m-context-area');
+            
+            if (currentVariant === 1) {
+                workspace.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+                            <h4 class="text-sm font-bold text-blue-400 flex items-center gap-2"><i class="fa-solid fa-bezier-curve"></i> Style Tracking Matrix Sandbox</h4>
+                            <span class="text-xs bg-gray-900 text-gray-400 px-2 py-0.5 rounded border border-gray-800">Local Cache Plugin Mode</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                            <div class="bg-gray-900/60 p-3 rounded-lg border border-gray-800">
+                                <span class="text-gray-500 block mb-1">Detected Style Profile</span>
+                                <span class="text-white font-mono font-bold" id="v1-style-profile">Waiting for URL Sync...</span>
+                            </div>
+                            <div class="bg-gray-900/60 p-3 rounded-lg border border-gray-800">
+                                <span class="text-gray-500 block mb-1">Calculated Pace Cuts Interval</span>
+                                <span class="text-white font-mono font-bold" id="v1-pace-interval">0.0s average duration</span>
+                            </div>
+                            <div class="bg-gray-900/60 p-3 rounded-lg border border-gray-800">
+                                <span class="text-gray-500 block mb-1">Local Proxy Matching File</span>
+                                <span class="text-emerald-400 font-mono font-bold">Offline Sync Active</span>
+                            </div>
+                        </div>
+                        <div class="bg-gray-900/30 border border-gray-800 rounded-xl p-4 mt-2">
+                            <span class="text-[11px] text-gray-500 uppercase tracking-wider block mb-2">Reverse-Engineered Blueprint Timeline Preview</span>
+                            <div class="h-14 w-full bg-gray-950 rounded-lg border border-gray-800/80 flex items-center p-1 gap-1 overflow-hidden" id="v1-timeline-blocks">
+                                <div class="text-[10px] text-gray-500 text-center w-full italic">Pacing track blocks will display here upon asset synchronization...</div>
+                            </div>
+                        </div>
+                    </div>`;
+                
+                mContext.innerHTML = `
+                    <span class="text-[9px] text-gray-500 uppercase block tracking-wider">Mobile Remote Status</span>
+                    <div class="space-y-2 mt-1">
+                        <div class="bg-gray-950 p-2 rounded border border-gray-800 text-[11px] flex justify-between">
+                            <span class="text-gray-400">XML Export Status:</span>
+                            <span class="text-amber-400 font-mono">Idle</span>
+                        </div>
+                        <p class="text-[10px] text-gray-500 leading-normal">Allows you to check the reverse engineering sync metrics from your phone while your editing desktop handles heavy offline files.</p>
+                    </div>`;
+            } 
+            else if (currentVariant === 2) {
+                workspace.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+                            <h4 class="text-sm font-bold text-emerald-400 flex items-center gap-2"><i class="fa-solid fa-clapperboard"></i> Automated 9:16 Vertical Hook Extributor</h4>
+                            <span class="text-xs bg-gray-900 text-gray-400 px-2 py-0.5 rounded border border-gray-800">Auto-Extract Active</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-gray-900/40 p-4 rounded-xl border border-gray-800 space-y-3">
+                                <span class="text-xs font-bold text-gray-300 block border-b border-gray-800 pb-1.5">AI Clothing & Environment Swap Mesh</span>
+                                <div class="space-y-2 text-xs">
+                                    <label class="block text-gray-400 text-[11px]">Target Character Outfit Blueprint Profile:</label>
+                                    <select class="w-full bg-gray-950 border border-gray-800 rounded px-2 py-1.5 text-gray-300 focus:outline-none focus:border-emerald-500">
+                                        <option>Minimalist Tech Charcoal Suit (Default)</option>
+                                        <option>Premium Business Executive Attire</option>
+                                        <option>Casual Podcast Denim Array</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="bg-gray-900/40 p-4 rounded-xl border border-gray-800 space-y-2">
+                                <span class="text-xs font-bold text-gray-300 block border-b border-gray-800 pb-1.5">Contextual B-Roll Overlay Injector</span>
+                                <p class="text-[11px] text-gray-400 leading-relaxed">System scan maps viral retention graphs natively to auto-insert target graphic loops over talking segments automatically.</p>
+                            </div>
+                        </div>
+                    </div>`;
+                
+                mContext.innerHTML = `
+                    <span class="text-[9px] text-gray-500 uppercase block tracking-wider">Vertical Content Preview</span>
+                    <div class="mt-1 bg-gray-950 rounded border border-gray-800 p-2 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-play text-emerald-400 text-xs"></i>
+                            <span class="text-[11px] text-gray-300 font-mono">Clip_Hook_01.mp4</span>
+                        </div>
+                        <span class="text-[10px] text-gray-500">59s duration</span>
+                    </div>
+                    <p class="text-[10px] text-gray-500 leading-normal mt-2">When generated, this short pushes directly to your device storage folder, bypassing complex local rendering entirely.</p>`;
+            } 
+            else if (currentVariant === 3) {
+                workspace.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+                            <h4 class="text-sm font-bold text-purple-400 flex items-center gap-2"><i class="fa-solid fa-mask"></i> Identity Protection & Redaction Control</h4>
+                            <span class="text-xs bg-gray-900 text-gray-400 px-2 py-0.5 rounded border border-gray-800">Secure Shield Module</span>
+                        </div>
+                        <div class="space-y-3 text-xs">
+                            <div class="bg-gray-900/40 p-4 rounded-xl border border-gray-800 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="space-y-2">
+                                    <label class="block text-gray-400 font-bold">1. Targeted Name Auto-Bleep Filter:</label>
+                                    <input type="text" id="v3-redact-target" value="Ahmed Abbas" placeholder="Input specific name to redact..." class="w-full bg-gray-950 border border-gray-800 rounded px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="block text-gray-400 font-bold">2. Deep Identity Face-Swap Layer:</label>
+                                    <select class="w-full bg-gray-950 border border-gray-800 rounded px-3 py-2 text-white focus:outline-none focus:border-purple-500">
+                                        <option>Shahrukh Khan Model Profile (Deep Mask)</option>
+                                        <option>Synthetic Blurred Avatar Matrix</option>
+                                        <option>Silhouetted Interview Shadow Node</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                
+                mContext.innerHTML = `
+                    <span class="text-[9px] text-gray-500 uppercase block tracking-wider">Redaction Status</span>
+                    <div class="mt-1 bg-purple-950/20 border border-purple-900/40 rounded p-2.5 space-y-1">
+                        <div class="text-[10px] text-purple-300 font-bold flex justify-between">
+                            <span>Target Mask:</span>
+                            <span>Active</span>
+                        </div>
+                        <p class="text-[9px] text-gray-400 leading-normal">Tap remote action below to test the quick audit anonymization pipeline directly from the mobile deck.</p>
+                    </div>`;
+            } 
+            else if (currentVariant === 4) {
+                workspace.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+                            <h4 class="text-sm font-bold text-amber-500 flex items-center gap-2"><i class="fa-solid fa-rectangle-list"></i> Script-Canvas Split Presenter View</h4>
+                            <span class="text-xs bg-gray-900 text-gray-400 px-2 py-0.5 rounded border border-gray-800">Variant 4 Engine</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                            <!-- Left Transcript Window Container -->
+                            <div class="md:col-span-7 bg-gray-950 p-3.5 rounded-xl border border-gray-800/80 h-44 overflow-y-auto text-xs leading-relaxed text-gray-400" id="v4-transcript-body">
+                                ${originalTextTranscript}
+                            </div>
+                            <!-- Right Motion Canvas Settings -->
+                            <div class="md:col-span-5 bg-gray-900/40 p-4 rounded-xl border border-gray-800 flex flex-col justify-between gap-3 text-xs">
+                                <div class="space-y-1.5">
+                                    <span class="font-bold text-gray-300 block">Asset Presentation Node</span>
+                                    <p class="text-[11px] text-gray-500 leading-normal">Highlight or select any section within the transcript block to instantly anchor graphic parameters.</p>
+                                </div>
+                                <div class="space-y-1.5">
+                                    <label class="block text-gray-400 text-[10px] uppercase font-bold tracking-wider">Default Motion Style Dropdown:</label>
+                                    <select id="v4-motion-style" class="w-full bg-gray-950 border border-gray-800 text-amber-400 font-medium rounded px-2 py-1.5 focus:outline-none focus:border-amber-500">
+                                        <option>Hand Sketch / Draw Reveal</option>
+                                        <option>Smooth Slide-In Motion</option>
+                                        <option>Cinematic Soft Fade</option>
+                                        <option>Dynamic Pan & Zoom (Ken Burns)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                
+                mContext.innerHTML = `
+                    <span class="text-[9px] text-gray-500 uppercase block tracking-wider">Explainer Sequencer</span>
+                    <div class="mt-1 bg-gray-950 p-2.5 rounded border border-gray-800 space-y-2">
+                        <div class="flex justify-between items-center text-[10px]">
+                            <span class="text-gray-400">Sequence Loop:</span>
+                            <span class="text-amber-500 font-bold">Ready</span>
+                        </div>
+                        <p class="text-[9px] text-gray-500 leading-normal">Monitors cross-binding tracks live without taxing smartphone processing thresholds.</p>
+                    </div>`;
+            }
+        }
+
+        // Processing simulator handler logic
+        function processMasterUrl() {
+            const url = document.getElementById('masterUrl').value;
+            const status = document.getElementById('globalStatus');
+            
+            if(!url) {
+                status.innerHTML = `<span class="text-rose-400"><i class="fa-solid fa-triangle-exclamation"></i> Error: Paste an active media asset reference track link first.</span>`;
+                return;
+            }
+            
+            status.innerHTML = `<span class="text-blue-400"><i class="fa-solid fa-circle-notch animate-spin"></i> Analyzing input media stream parameters...</span>`;
+            
+            setTimeout(() => {
+                status.innerHTML = `<span class="text-purple-400"><i class="fa-solid fa-microchip"></i> Local sandbox parsing engine active. Generating OpenAI Whisper transcription file locally...</span>`;
+            }, 1200);
+
+            setTimeout(() => {
+                status.innerHTML = `<span class="text-emerald-400"><i class="fa-solid fa-circle-check"></i> Analysis completely synchronized! Local text arrays initialized below with $0.00 infrastructure server cost.</span>`;
+                
+                // If variant 1 is active, render simulated timeline pacing blocks
+                if (currentVariant === 1) {
+                    document.getElementById('v1-style-profile').innerText = "Vox Documentary Core V3";
+                    document.getElementById('v1-pace-interval').innerText = "2.4 seconds average cut duration";
+                    
+                    const blockContainer = document.getElementById('v1-timeline-blocks');
+                    blockContainer.innerHTML = `
+                        <div class="h-full bg-blue-600/40 border border-blue-500 text-white font-mono text-[9px] flex items-center justify-center rounded px-2 shrink-0 animate-pulse">Cut 1 (2.1s)</div>
+                        <div class="h-full bg-purple-600/40 border border-purple-500 text-white font-mono text-[9px] flex items-center justify-center rounded px-2 shrink-0 animate-pulse">B-Roll (1.8s)</div>
+                        <div class="h-full bg-blue-600/40 border border-blue-500 text-white font-mono text-[9px] flex items-center justify-center rounded px-2 shrink-0 animate-pulse">Cut 2 (3.2s)</div>
+                        <div class="h-full bg-emerald-600/40 border border-emerald-500 text-white font-mono text-[9px] flex items-center justify-center rounded px-2 shrink-0 animate-pulse">Graph Overlay (2.5s)</div>
+                        <div class="h-full bg-blue-600/40 border border-blue-500 text-white font-mono text-[9px] flex items-center justify-center rounded px-2 shrink-0 animate-pulse">Cut 3 (1.9s)</div>
+                    `;
+                }
+            }, 2800);
+        }
+
+        // Main Web Action Executor Sandbox alerts
+        function executeCurrentVariantAction() {
+            if (currentVariant === 1) {
+                alert("SUCCESS:\n\nTimelineSync.ai has compiled the reverse-engineered pacing matrix. A native structural timeline XML file has been downloaded locally for Premiere Pro/DaVinci. Server infrastructure load fee: $0.00.");
+            } else if (currentVariant === 2) {
+                alert("SUCCESS:\n\nAI content parsing matrix has isolated 4 high-retention viral segments. Mobile webhook activated. Raw vertical segments compiled without processing fees.");
+            } else if (currentVariant === 3) {
+                const target = document.getElementById('v3-redact-target')?.value || "Ahmed Abbas";
+                alert(`SUCCESS:\n\nIdentity Protection Active.\n\nAll spoken occurrences of "${target}" have been targeted for bleep redaction. Visual canvas face coordinates locked onto synthetic parameters.`);
+            } else if (currentVariant === 4) {
+                const style = document.getElementById('v4-motion-style')?.value || "Hand Sketch";
+                alert(`SUCCESS:\n\n60-Min Explainer presentation tracking data bundled.\n\nAll linked graphic assets will render natively on your client system using the selected motion layer: [${style}]`);
+            }
+        }
+
+        // Mobile Application Remote Action Simulator Connection
+        function executeMobileContextAction() {
+            alert(`MOBILE REMOTE TRIGGER SYNCED:\n\nVariant ${currentVariant} fast-track command captured natively. Command pushed to main workspace pipeline execution stream successfully with zero latency.`);
+        }
+
+        // Shared Simulated Gateway Modal Payment Popup
+        function triggerPayment(gatewayName, complianceDescription) {
+            alert(`SECURE TRANSACTION DEMO PORTAL INITIALIZED:\n\nGateway Vector: ${gatewayName}\n\nArchitecture Framework:\n${complianceDescription}\n\nStatus: Secure Test Mode Active. Connection parameter validates functional status cleanly for global and local payment capture.`);
+        }
+
+        // Execute layout init on mount
+        window.onload = function() {
+            selectVariant(1);
+        };
+    </script>
+</body>
+</html>
